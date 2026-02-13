@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antalya Gezi Rehberi | Giriş</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="login-style.css">
+</head>
+
+<body>
+
+    <div class="container-fluid vh-100">
+        <div class="row h-100 justify-content-center align-items-center">
+            <div class="col-11 col-md-8 col-lg-7 col-xl-6">
+
+                <div class="login-container">
+
+                    <!-- SOL -->
+                    <div class="login-left">
+                        <div class="welcome-content">
+                            <h1>Antalya</h1>
+                            <h2>Gezi Rehberi</h2>
+                            <p>
+                                Akdeniz'in incisini <br> keşfet!
+                            </p>
+                            <div class="stats mt-5">
+                                <div class="stat-item">
+                                </div>
+                                <div class="stat-item">
+                                    <i class="bi bi-geo-fill"></i>
+                                    <div>
+                                        <strong>200+</strong>
+                                        <span>Gezi Rotası</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SAĞ -->
+                    <div class="login-right">
+                        <h2 class="mb-2">Sisteme Giriş</h2>
+                        <p class="desc mb-4">
+                            Hesabınızla giriş yaparak Antalya Gezi Rehberi'ni keşfetmeye başlayın.
+                        </p>
+
+                        <form class="needs-validation" novalidate id="loginForm">
+
+                            <!-- E-posta -->
+                            <div class="mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="bi bi-envelope"></i> E-posta Adresi
+                                </label>
+                                <input type="email" class="form-control" id="email" placeholder="ornek@email.com"
+                                    required>
+                                <div class="invalid-feedback">
+                                    Lütfen geçerli bir e-posta uzantısı giriniz (.com, .net, .org vb.)
+                                </div>
+                                <div class="valid-feedback">
+                                    E-posta adresi geçerli!
+                                </div>
+                            </div>
+
+                            <script>
+                                const emailInput = document.getElementById('email');
+
+                                // Geçerli e-posta uzantısı kontrolü
+                                function validateEmailExtension(email) {
+                                    // @ işareti var mı ve sonrasında nokta var mı kontrol et
+                                    const regex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+                                    return regex.test(email);
+                                }
+
+                                emailInput.addEventListener('input', function () {
+                                    const email = this.value.trim();
+
+                                    if (email && !validateEmailExtension(email)) {
+                                        this.setCustomValidity('Geçerli bir e-posta uzantısı giriniz (.com, .net, .org vb.)');
+                                        this.classList.add('is-invalid');
+                                        this.classList.remove('is-valid');
+                                    } else if (email) {
+                                        this.setCustomValidity('');
+                                        this.classList.remove('is-invalid');
+                                        this.classList.add('is-valid');
+                                    } else {
+                                        this.setCustomValidity('');
+                                        this.classList.remove('is-invalid', 'is-valid');
+                                    }
+                                });
+
+                                // Form submit kontrolü
+                                emailInput.closest('form')?.addEventListener('submit', function (e) {
+                                    const email = emailInput.value.trim();
+                                    if (!validateEmailExtension(email)) {
+                                        e.preventDefault();
+                                        emailInput.setCustomValidity('Geçerli bir e-posta uzantısı giriniz');
+                                        emailInput.classList.add('is-invalid');
+                                    }
+                                });
+                            </script>
+
+                            <!-- Şifre -->
+                            <div class="mb-3">
+                                <label for="password" class="form-label">
+                                    <i class="bi bi-lock"></i> Şifre
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="password"
+                                        placeholder="En az 8 karakter" required minlength="8"
+                                        pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$">
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">
+                                    Şifre en az 8 karakter, 1 büyük harf, 1 küçük harf ve 1 rakam içermelidir.
+                                </div>
+                                <small class="text-muted">
+                                    Büyük/küçük harf ve rakam içermeli
+                                </small>
+                            </div>
+
+                            <!-- Beni Hatırla -->
+                            <div class="mb-4 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    Beni Hatırla
+                                </label>
+                            </div>
+
+                            <!-- Giriş Yap Butonu -->
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-login btn-lg">
+                                    <i class="bi bi-box-arrow-in-right"></i> Giriş Yap
+                                </button>
+                            </div>
+
+                            <!-- veya ayırıcı -->
+                            <div class="divider mb-3">
+                                <span>veya</span>
+                            </div>
+
+                            <!-- Google ile Giriş (Tek Buton) -->
+                            <div class="mb-4">
+                                <button type="button" class="btn btn-social btn-google w-100">
+                                    <i class="bi bi-google"></i> Google ile Giriş Yap
+                                </button>
+                            </div>
+
+                            <!-- Extra Linkler - EN ALTTA -->
+                            <div class="extra-bottom">
+                                <a href="#" class="text-decoration-none forgot-link">
+                                    <i class="bi bi-question-circle"></i> Şifremi Unuttum
+                                </a>
+                                <a href="register.html" class="btn btn-register-link">
+                                    <i class="bi bi-person-plus-fill"></i> Kayıt Ol
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Form Validation
+        (function () {
+            'use strict';
+
+            const form = document.getElementById('loginForm');
+            const password = document.getElementById('password');
+
+            // Şifre göster/gizle
+            document.getElementById('togglePassword').addEventListener('click', function () {
+                const type = password.type === 'password' ? 'text' : 'password';
+                password.type = type;
+                this.querySelector('i').classList.toggle('bi-eye');
+                this.querySelector('i').classList.toggle('bi-eye-slash');
+            });
+
+            // Form submit
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (form.checkValidity()) {
+                    // Form geçerli - burada AJAX ile giriş yapılabilir
+                    const email = document.getElementById('email').value;
+                    const rememberMe = document.getElementById('rememberMe').checked;
+
+                    console.log('Giriş yapılıyor...', { email, rememberMe });
+                    alert('Giriş başarılı! Hoş geldiniz 🎉');
+                    // window.location.href = 'dashboard.html'; // Ana sayfaya yönlendir
+                }
+
+                form.classList.add('was-validated');
+            }, false);
+
+            // Google butonu
+            document.querySelector('.btn-google').addEventListener('click', function () {
+                alert('Google ile giriş özelliği yakında eklenecek!');
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
